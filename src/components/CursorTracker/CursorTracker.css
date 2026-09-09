@@ -1,0 +1,295 @@
+/* ========================================
+   ROAMING PET
+======================================== */
+
+.roaming-pet {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 45px;
+  height: 45px;
+
+  pointer-events: none;
+
+  z-index: 99999;
+
+  /*
+    The entire pet moves independently.
+    There is NO mouse interaction here.
+  */
+
+  animation: roamAround 18s ease-in-out infinite;
+}
+
+
+/* ========================================
+   PET CHARACTER
+======================================== */
+
+.pet-character {
+  position: relative;
+
+  width: 42px;
+  height: 44px;
+
+  animation: petFloat 2s ease-in-out infinite;
+}
+
+
+/* ========================================
+   HEAD
+======================================== */
+
+.pet-head {
+  position: absolute;
+
+  top: 5px;
+  left: 5px;
+
+  width: 32px;
+  height: 25px;
+
+  background: #f2f2f2;
+
+  border: 2px solid #202020;
+
+  border-radius: 10px 10px 12px 12px;
+
+  box-shadow:
+    0 0 0 2px rgba(255, 107, 53, 0.4),
+    0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+
+/* ========================================
+   EARS
+======================================== */
+
+.pet-ear {
+  position: absolute;
+
+  top: 10px;
+
+  width: 6px;
+  height: 12px;
+
+  background: #ff6b35;
+
+  border-radius: 5px;
+}
+
+.pet-ear-left {
+  left: 0;
+}
+
+.pet-ear-right {
+  right: 0;
+}
+
+
+/* ========================================
+   EYES
+======================================== */
+
+.pet-eyes {
+  display: flex;
+
+  justify-content: space-between;
+
+  width: 18px;
+
+  margin: 8px auto 0;
+}
+
+.pet-eyes span {
+  width: 4px;
+  height: 5px;
+
+  background: #171717;
+
+  border-radius: 50%;
+
+  animation: blink 4s infinite;
+}
+
+
+/* ========================================
+   MOUTH
+======================================== */
+
+.pet-mouth {
+  width: 7px;
+  height: 3px;
+
+  margin: 3px auto 0;
+
+  border-bottom: 2px solid #ff6b35;
+
+  border-radius: 50%;
+}
+
+
+/* ========================================
+   BODY
+======================================== */
+
+.pet-body-main {
+  position: absolute;
+
+  left: 8px;
+  bottom: 0;
+
+  width: 26px;
+  height: 20px;
+
+  background: #292525;
+
+  border: 2px solid #111;
+
+  border-radius: 8px 8px 10px 10px;
+
+  box-shadow:
+    0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+
+/* ========================================
+   SCREEN
+======================================== */
+
+.pet-screen {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 15px;
+  height: 9px;
+
+  margin: 4px auto;
+
+  background: #ff6b35;
+
+  border-radius: 3px;
+
+  box-shadow:
+    0 0 9px rgba(255, 107, 53, 0.7);
+}
+
+.pet-screen span {
+  color: #171717;
+
+  font-family: monospace;
+
+  font-size: 6px;
+
+  font-weight: bold;
+}
+
+
+/* ========================================
+   FLOATING
+======================================== */
+
+@keyframes petFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+
+/* ========================================
+   BLINK
+======================================== */
+
+@keyframes blink {
+
+  0%,
+  44%,
+  48%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  45%,
+  47% {
+    transform: scaleY(0.1);
+  }
+}
+
+
+/* ========================================
+   ROAMING MOVEMENT
+======================================== */
+
+@keyframes roamAround {
+
+  /* Start */
+  0% {
+    left: 8vw;
+    top: 20vh;
+  }
+
+  /* Move right */
+  15% {
+    left: 28vw;
+    top: 12vh;
+  }
+
+  /* Move down */
+  30% {
+    left: 55vw;
+    top: 25vh;
+  }
+
+  /* Move right */
+  45% {
+    left: 82vw;
+    top: 18vh;
+  }
+
+  /* Move down */
+  60% {
+    left: 72vw;
+    top: 65vh;
+  }
+
+  /* Move left */
+  75% {
+    left: 45vw;
+    top: 78vh;
+  }
+
+  /* Move left/up */
+  90% {
+    left: 15vw;
+    top: 65vh;
+  }
+
+  /* Return */
+  100% {
+    left: 8vw;
+    top: 20vh;
+  }
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+  .roaming-pet {
+    display: none;
+  }
+
+}

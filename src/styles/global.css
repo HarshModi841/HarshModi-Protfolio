@@ -1,0 +1,367 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+:root {
+  --color-text: #ffffff;
+
+  --color-orange: #ff6b35;
+  --color-orange-light: #ff8a5c;
+
+  --bg-main: #141414;
+  --bg-section: #181818;
+  --bg-card: #202020;
+
+  --border-light: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+
+  font-family: "Poppins", sans-serif;
+
+  color: var(--color-text);
+
+  background:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(255, 107, 53, 0.07),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 85% 35%,
+      rgba(255, 107, 53, 0.045),
+      transparent 28%
+    ),
+    #141414;
+
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+main {
+  width: 100%;
+}
+
+main > div {
+  width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  list-style: none;
+}
+
+
+/* =========================
+   GLOBAL AMBIENT BACKGROUND
+========================= */
+
+body::before {
+  content: "";
+
+  position: fixed;
+
+  top: -180px;
+  left: -180px;
+
+  width: 450px;
+  height: 450px;
+
+  background: rgba(255, 107, 53, 0.055);
+
+  filter: blur(100px);
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  z-index: -1;
+
+  animation: ambientMove 12s ease-in-out infinite alternate;
+}
+
+body::after {
+  content: "";
+
+  position: fixed;
+
+  right: -180px;
+  bottom: -180px;
+
+  width: 450px;
+  height: 450px;
+
+  background: rgba(255, 107, 53, 0.04);
+
+  filter: blur(110px);
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  z-index: -1;
+
+  animation: ambientMoveReverse 15s ease-in-out infinite alternate;
+}
+
+
+/* =========================
+   AMBIENT ANIMATION
+========================= */
+
+@keyframes ambientMove {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(80px, 60px) scale(1.15);
+  }
+
+  100% {
+    transform: translate(30px, 120px) scale(0.95);
+  }
+}
+
+@keyframes ambientMoveReverse {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(-70px, -50px) scale(1.12);
+  }
+
+  100% {
+    transform: translate(-30px, -100px) scale(0.95);
+  }
+}
+
+
+/* =========================
+   SECTIONS
+========================= */
+
+section {
+  position: relative;
+
+  width: 100%;
+}
+
+
+/* =========================
+   SECTION BACKGROUNDS
+========================= */
+
+.hero,
+.projects-section,
+.experience-section,
+.contact-section {
+  background:
+    linear-gradient(
+      135deg,
+      #141414 0%,
+      #171717 50%,
+      #141414 100%
+    ) !important;
+}
+
+.about-section,
+.skills-section,
+.education-section,
+.certifications-section {
+  background:
+    linear-gradient(
+      135deg,
+      #181818 0%,
+      #1b1b1b 50%,
+      #181818 100%
+    ) !important;
+}
+
+
+/* =========================
+   SECTION DECORATION
+========================= */
+
+.hero::before,
+.projects-section::before,
+.experience-section::before,
+.education-section::before,
+.skills-section::before,
+.contact-section::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 107, 53, 0.25),
+      transparent
+    );
+
+  pointer-events: none;
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.project-card,
+.skill-card,
+.education-card,
+.experience-card,
+.certification-card,
+.contact-info-item,
+.contact-form {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(35, 35, 35, 0.95),
+      rgba(27, 27, 27, 0.95)
+    ) !important;
+
+  border-color: var(--border-light);
+}
+
+
+/* =========================
+   CARD HOVER GLOW
+========================= */
+
+.project-card:hover,
+.skill-card:hover,
+.education-card:hover,
+.experience-card:hover,
+.certification-card:hover,
+.contact-form:hover {
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.35),
+    0 0 35px rgba(255, 107, 53, 0.055);
+}
+
+
+/* =========================
+   ORANGE ACCENT
+========================= */
+
+.projects-title span,
+.skills-title span,
+.education-title span,
+.certifications-title span,
+.about-title span,
+.hero-title span,
+.contact-title span,
+
+.projects-label,
+.skills-label,
+.education-label,
+.certifications-label,
+.about-label,
+.experience-label,
+.contact-label,
+
+.experience-date,
+.education-year,
+.certification-issuer {
+  color: var(--color-orange);
+}
+
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141414;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-orange);
+
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-orange-light);
+}
+
+
+/* =========================
+   SELECTION
+========================= */
+
+::selection {
+  color: #ffffff;
+
+  background: var(--color-orange);
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+  html {
+    scroll-padding-top: 70px;
+  }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: 65px;
+  }
+}

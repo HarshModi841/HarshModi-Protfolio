@@ -1,0 +1,583 @@
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+
+  z-index: 1000;
+
+  background: transparent;
+
+  transition:
+    background 0.3s ease,
+    backdrop-filter 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.navbar-scrolled {
+  background: rgba(15, 13, 13, 0.88);
+
+  backdrop-filter: blur(14px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+
+/* =========================
+   NAVBAR CONTAINER
+========================= */
+
+.navbar-container {
+  width: min(1200px, 90%);
+
+  min-height: 75px;
+
+  margin: 0 auto;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 25px;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+.navbar-logo {
+  flex-shrink: 0;
+
+  color: var(--color-text);
+
+  font-size: 27px;
+
+  font-weight: 800;
+
+  letter-spacing: -1px;
+
+  text-decoration: none;
+
+  transition: color 0.3s ease;
+}
+
+.navbar-logo span {
+  color: #ff6b35;
+}
+
+
+/* =========================
+   DESKTOP NAVIGATION
+========================= */
+
+.navbar-links {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-end;
+
+  gap: 30px;
+
+  flex: 1;
+}
+
+.navbar-links a {
+  position: relative;
+
+  padding: 8px 0;
+
+  color: #999999;
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  text-decoration: none;
+
+  transition: color 0.3s ease;
+}
+
+.navbar-links a::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 0;
+  height: 1px;
+
+  background: #ff6b35;
+
+  transition: width 0.3s ease;
+}
+
+.navbar-links a:hover {
+  color: var(--color-text);
+}
+
+.navbar-links a:hover::after {
+  width: 100%;
+}
+
+.navbar-links a.active {
+  color: #ff6b35;
+}
+
+.navbar-links a.active::after {
+  width: 100%;
+}
+
+
+/* =========================
+   RESUME BUTTON
+========================= */
+
+.navbar-resume-button {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  flex-shrink: 0;
+
+  padding: 11px 18px;
+
+  color: #ffffff;
+
+  background: #ff6b35;
+
+  border: 1px solid #ff6b35;
+
+  border-radius: 7px;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  text-decoration: none;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.navbar-resume-button span {
+  font-size: 16px;
+
+  line-height: 1;
+}
+
+.navbar-resume-button:hover {
+  transform: translateY(-2px);
+
+  background: #ff7b4b;
+
+  border-color: #ff7b4b;
+
+  box-shadow:
+    0 8px 25px rgba(255, 107, 53, 0.2);
+}
+
+
+/* =========================
+   MOBILE BUTTON
+========================= */
+
+.mobile-menu-button {
+  display: none;
+
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: var(--color-text);
+
+  background: transparent;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  font-size: 18px;
+
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.mobile-menu-button:hover {
+  color: #ff6b35;
+
+  border-color: rgba(255, 107, 53, 0.4);
+
+  background: rgba(255, 107, 53, 0.05);
+}
+
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+.mobile-menu {
+  display: none;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1100px) {
+
+  .navbar-container {
+    width: 92%;
+
+    gap: 18px;
+  }
+
+  .navbar-links {
+    gap: 20px;
+  }
+
+  .navbar-links a {
+    font-size: 13px;
+  }
+
+  .navbar-resume-button {
+    padding: 10px 15px;
+
+    font-size: 12px;
+  }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 850px) {
+
+  .navbar-container {
+    width: 90%;
+
+    min-height: 68px;
+
+    gap: 20px;
+  }
+
+  .navbar-links {
+    display: none;
+  }
+
+  .navbar-resume-button {
+    display: none;
+  }
+
+  .mobile-menu-button {
+    display: flex;
+  }
+
+  .mobile-menu {
+    position: absolute;
+
+    top: 68px;
+
+    left: 5%;
+    right: 5%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+    padding: 12px;
+
+    background: rgba(20, 17, 17, 0.97);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    border-radius: 10px;
+
+    box-shadow:
+      0 15px 40px rgba(0, 0, 0, 0.3);
+
+    backdrop-filter: blur(14px);
+
+    animation: mobileMenuIn 0.2s ease;
+  }
+
+  .mobile-menu a {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 13px 14px;
+
+    color: #999999;
+
+    border-radius: 5px;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition:
+      color 0.25s ease,
+      background 0.25s ease;
+  }
+
+  .mobile-menu a:hover {
+    color: var(--color-text);
+
+    background: rgba(255, 107, 53, 0.06);
+  }
+
+  .mobile-menu a.active {
+    color: #ff6b35;
+
+    background: rgba(255, 107, 53, 0.08);
+  }
+
+
+  /* =========================
+     MOBILE RESUME
+  ========================= */
+
+  .mobile-resume-button {
+    margin-top: 8px;
+
+    justify-content: center !important;
+
+    gap: 8px;
+
+    color: #ffffff !important;
+
+    background: #ff6b35;
+
+    border: 1px solid #ff6b35;
+
+    font-size: 13px !important;
+
+    font-weight: 600 !important;
+
+    transition:
+      background 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .mobile-resume-button:hover {
+    background: #ff7b4b !important;
+
+    transform: translateY(-2px);
+  }
+
+  .mobile-resume-button span {
+    font-size: 15px;
+  }
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 400px) {
+
+  .navbar-container {
+    width: 92%;
+  }
+
+  .navbar-logo {
+    font-size: 23px;
+  }
+
+  .mobile-menu {
+    left: 4%;
+
+    right: 4%;
+  }
+
+  .mobile-menu a {
+    font-size: 12px;
+  }
+}
+
+
+/* =========================
+   MOBILE MENU ANIMATION
+========================= */
+
+@keyframes mobileMenuIn {
+
+  from {
+    opacity: 0;
+
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   Mobile Menu
+========================= */
+
+.mobile-menu-button {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 25px;
+  cursor: pointer;
+  padding: 5px;
+  line-height: 1;
+}
+
+/* Mobile Resume hidden on desktop */
+.mobile-resume-button {
+  display: none;
+}
+
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 768px) {
+
+  .navbar-container {
+    width: 90%;
+    min-height: 70px;
+  }
+
+  /* Hide desktop navigation */
+  .navbar-links {
+    display: none;
+  }
+
+  /* Hide desktop resume */
+  .navbar-resume-button {
+    display: none;
+  }
+
+  /* Show hamburger */
+  .mobile-menu-button {
+    display: block;
+  }
+
+  /* Mobile dropdown */
+  .mobile-menu {
+    position: absolute;
+    top: 70px;
+    left: 5%;
+    width: 90%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 15px 0 20px;
+
+    background: rgba(20, 20, 20, 0.97);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0 0 14px 14px;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+
+    z-index: 999;
+  }
+
+  .mobile-menu a {
+    width: 100%;
+    padding: 12px 0;
+
+    text-align: center;
+
+    color: #ffffff;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: color 0.25s ease,
+                background 0.25s ease;
+  }
+
+  .mobile-menu a:hover {
+    color: #ff6b35;
+    background: rgba(255, 107, 53, 0.05);
+  }
+
+  .mobile-menu a.active {
+    color: #ff6b35;
+  }
+
+  /* Mobile Resume */
+  .mobile-menu .mobile-resume-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+
+    margin-top: 10px;
+    padding: 9px 20px;
+
+    border: 1px solid #ff6b35;
+    border-radius: 6px;
+
+    color: #ff6b35;
+  }
+
+  .mobile-menu .mobile-resume-button:hover {
+    background: #ff6b35;
+    color: #ffffff;
+  }
+
+  .mobile-resume-button span {
+    margin-left: 7px;
+  }
+}

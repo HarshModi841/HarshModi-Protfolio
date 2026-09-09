@@ -1,0 +1,29 @@
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  padding: 0;
+
+  font-family: "Poppins", sans-serif;
+
+  background: #121212;
+  color: #ffffff;
+
+  overflow-x: hidden;
+}
+
+:root {
+  --color-bg: #0d0d0d;
+  --color-bg-secondary: #111111;
+  --color-card: #181818;
+
+  --color-primary: #ff6b35;
+  --color-primary-hover: #ff7b4b;
+
+  --color-text: #ffffff;
+  --color-muted: #929292;
+
+  --color-border: rgba(255, 255, 255, 0.07);
+  --color-primary-soft: rgba(255, 107, 53, 0.08);
+}

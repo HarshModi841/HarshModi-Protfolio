@@ -1,0 +1,400 @@
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about-section {
+  width: 100%;
+  padding: 75px 0;
+
+  background: #181414;
+
+  color: var(--color-text);
+
+  overflow: hidden;
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+.about-container {
+  width: min(1200px, 90%);
+
+  margin: 0 auto;
+}
+
+
+/* =========================
+   HEADING
+========================= */
+
+.about-heading {
+  max-width: 850px;
+
+  margin-bottom: 50px;
+}
+
+.about-label {
+  margin: 0 0 12px;
+
+  color: #ff6b35;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+}
+
+.about-title {
+  margin: 0;
+
+  color: var(--color-text);
+
+  font-size: clamp(36px, 5vw, 55px);
+
+  line-height: 1.1;
+
+  letter-spacing: -2px;
+}
+
+.about-title span {
+  color: #ff6b35;
+}
+
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.about-content {
+  display: grid;
+
+  grid-template-columns: 0.8fr 1.2fr;
+
+  gap: 80px;
+
+  align-items: center;
+}
+
+
+/* =========================
+   PHOTO BOX
+========================= */
+
+.about-box {
+  position: relative;
+
+  width: 100%;
+
+  max-width: 400px;
+
+  padding: 10px;
+
+  background: #1d1817;
+
+  border: 1px solid rgba(255, 107, 53, 0.3);
+
+  border-radius: 14px;
+}
+
+
+/* Decorative Top Left */
+
+.about-box::before {
+  content: "";
+
+  position: absolute;
+
+  top: -8px;
+  left: -8px;
+
+  width: 65px;
+  height: 65px;
+
+  border-top: 2px solid #ff6b35;
+  border-left: 2px solid #ff6b35;
+
+  border-radius: 10px 0 0 0;
+
+  pointer-events: none;
+}
+
+
+/* Decorative Bottom Right */
+
+.about-box::after {
+  content: "";
+
+  position: absolute;
+
+  right: -8px;
+  bottom: -8px;
+
+  width: 65px;
+  height: 65px;
+
+  border-right: 2px solid #ff6b35;
+  border-bottom: 2px solid #ff6b35;
+
+  border-radius: 0 0 10px 0;
+
+  pointer-events: none;
+}
+
+
+/* =========================
+   PHOTO
+========================= */
+
+.about-photo-wrapper {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 4 / 5;
+
+  overflow: hidden;
+
+  border-radius: 8px;
+
+  background: #222222;
+}
+
+.about-photo {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  object-position: center top;
+
+  filter: grayscale(100%);
+
+  transition:
+    filter 0.5s ease,
+    transform 0.5s ease;
+}
+
+.about-box:hover .about-photo {
+  filter: grayscale(0%);
+
+  transform: scale(1.03);
+}
+
+
+/* =========================
+   PHOTO NUMBER
+========================= */
+
+.about-photo-number {
+  position: absolute;
+
+  right: 25px;
+  bottom: 22px;
+
+  color: var(--color-text);
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  opacity: 0.7;
+}
+
+
+/* =========================
+   TEXT
+========================= */
+
+.about-text {
+  max-width: 650px;
+}
+
+.about-small-label {
+  margin: 0 0 12px;
+
+  color: #ff6b35;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+}
+
+.about-text h3 {
+  margin: 0 0 22px;
+
+  color: var(--color-text);
+
+  font-size: 34px;
+
+  font-weight: 600;
+
+  line-height: 1.25;
+
+  letter-spacing: -1px;
+}
+
+.about-text p:not(.about-small-label) {
+  margin: 0 0 18px;
+
+  color: #888888;
+
+  font-size: 14px;
+
+  line-height: 1.9;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.about-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  margin-top: 10px;
+
+  padding: 12px 18px;
+
+  color: var(--color-text);
+
+  background: #ff6b35;
+
+  border: 1px solid #ff6b35;
+
+  border-radius: 6px;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease,
+    background 0.3s ease;
+}
+
+.about-button span {
+  font-size: 16px;
+
+  line-height: 1;
+}
+
+.about-button:hover {
+  color: #ff6b35;
+
+  background: transparent;
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 850px) {
+
+  .about-section {
+    padding: 70px 0;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+
+    gap: 50px;
+  }
+
+  .about-box {
+    max-width: 380px;
+  }
+
+  .about-text {
+    max-width: 700px;
+  }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+  .about-section {
+    padding: 65px 0;
+  }
+
+  .about-container {
+    width: calc(100% - 40px);
+  }
+
+  .about-heading {
+    margin-bottom: 40px;
+  }
+
+  .about-title {
+    font-size: 38px;
+
+    letter-spacing: -1.5px;
+  }
+
+  .about-box {
+    max-width: 100%;
+  }
+
+  .about-text h3 {
+    font-size: 28px;
+  }
+
+  .about-text p:not(.about-small-label) {
+    font-size: 13px;
+
+    line-height: 1.8;
+  }
+
+  .about-button {
+    width: fit-content;
+  }
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 400px) {
+
+  .about-title {
+    font-size: 34px;
+  }
+
+  .about-text h3 {
+    font-size: 25px;
+  }
+
+  .about-box {
+    padding: 8px;
+  }
+
+  .about-box::before,
+  .about-box::after {
+    width: 50px;
+    height: 50px;
+  }
+}
